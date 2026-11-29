@@ -1,0 +1,15 @@
+//Task 6: Regular expressions
+
+
+// A (Write a regular expression that matches the following email addresses:)
+f.soler@strands.com / i.tarradellas@strands.com / a.dereina@strands.com
+
+^[a-z]\.[a-z]+@strands\.com$
+
+
+
+// B (Write a regular expression that matches the following string, and is able to extract the date:)
+ELCORTEINGLES28/5/13
+CARREFOUR2/10/13
+
+^([A-Z]+)(\d{1,2}/\d{1,2}/\d{1,4})$
