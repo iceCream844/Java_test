@@ -1,0 +1,43 @@
+//Task 5: Databases and SQL
+
+USER – ID, NAME, PK (ID)
+ACCOUNT- ID, USER_ID, NAME, UPDATED_DATE, PK (ID)
+TRANSACTION - ID, ACCOUNT_ID, CATEGORY_ID, NAME, AMOUNT, POSTED_DATE, PK (ID)
+CATEGORY – ID, NAME, PK (ID)
+
+// A (Get the total number of transactions in 2013 of a specific category (‘15’) and user (‘356789’).)
+
+SELECT COUNT(*) AS total_transactions
+FROM USER u
+JOIN ACCOUNT a
+    ON a.USER_ID = u.ID
+JOIN TRANSACTION t
+    ON t.ACCOUNT_ID = a.ID
+WHERE u.ID = 356789
+  AND t.CATEGORY_ID = 15
+  AND t.POSTED_DATE BETWEEN '2013-01-01' AND '2014-01-01';
+
+  //B (Get transactions of a user filtering by account and current month.)
+
+ SELECT t.* , u.id , u.name
+ FROM USER u
+ JOIN ACCOUNT a
+     ON a.USER_ID = u.ID
+ JOIN TRANSACTION t
+     ON t.ACCOUNT_ID = a.ID
+ WHERE a.ID = :accountId
+   AND t.POSTED_DATE BETWEEN :monthStart AND :monthEnd;
+
+ //C (Get income categories of a user for the current month. A category is considered INCOME when the amount of the transaction is positive.)
+
+ SELECT DISTINCT c.ID, c.NAME
+ FROM USER u
+ JOIN ACCOUNT a
+     ON a.USER_ID = u.ID
+ JOIN TRANSACTION t
+     ON t.ACCOUNT_ID = a.ID
+ JOIN CATEGORY c
+     ON c.ID = t.CATEGORY_ID
+ WHERE u.ID = :userId
+   AND t.AMOUNT > 0
+   AND t.POSTED_DATE BETWEEN :monthStart AND :monthEnd;
