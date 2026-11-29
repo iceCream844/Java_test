@@ -30,17 +30,22 @@ public class DefaultEventManager implements EventManager
         sendEventTo(event, calculateListeners(event.getClass()));
     }
 
-    private Collection calculateListeners(Class eventClass)
-    {
+    private Collection calculateListeners(Class eventClass) {
         Collection result = new ArrayList();
 
-        Collection specificListeners = (Collection) listenersByClass.get(eventClass);
+        Class currentClass = eventClass;
 
-        Collection allEventListeners = (Collection) listenersByClass.get(InterviewEvent.class);
+        while (currentClass != null) {
+            Collection registeredListeners = (Collection) listenersByClass.get(currentClass);
 
-        if (specificListeners != null) {
-            result.addAll(specificListeners);
+            if (registeredListeners != null) {
+                result.addAll(registeredListeners);
+            }
+            currentClass = currentClass.getSuperclass();
         }
+
+        //Task 2
+        Collection allEventListeners = (Collection) listenersByClass.get(InterviewEvent.class);
 
         if (allEventListeners != null) {
             result.addAll(allEventListeners);
