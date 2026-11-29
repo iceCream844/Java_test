@@ -32,7 +32,21 @@ public class DefaultEventManager implements EventManager
 
     private Collection calculateListeners(Class eventClass)
     {
-        return (Collection) listenersByClass.get(eventClass);
+        Collection result = new ArrayList();
+
+        Collection specificListeners = (Collection) listenersByClass.get(eventClass);
+
+        Collection allEventListeners = (Collection) listenersByClass.get(InterviewEvent.class);
+
+        if (specificListeners != null) {
+            result.addAll(specificListeners);
+        }
+
+        if (allEventListeners != null) {
+            result.addAll(allEventListeners);
+        }
+
+        return result;
     }
 
     public void registerListener(String listenerKey, InterviewEventListener listener)
@@ -48,8 +62,14 @@ public class DefaultEventManager implements EventManager
 
         Class[] classes = listener.getHandledEventClasses();
 
-        for (int i = 0; i < classes.length; i++)
-            addToListenerList(classes[i], listener);
+        if (classes.length == 0) {
+            addToListenerList(InterviewEvent.class, listener);
+        }
+        else {
+            for (int i = 0; i < classes.length; i++){
+                addToListenerList(classes[i], listener);
+                }
+        }
 
         listeners.put(listenerKey, listener);
     }
