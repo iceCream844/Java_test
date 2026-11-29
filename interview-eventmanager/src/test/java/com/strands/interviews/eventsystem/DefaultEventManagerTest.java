@@ -111,9 +111,10 @@ public class DefaultEventManagerTest
     }
 
     //TASK1
+    //This will fail after Task 3
     @Test
-    public void testSimpleEventListenerDoesNotReceiveSubEvent()
-    {
+    public void testSimpleEventListenerDoesNotReceiveSubEvent() {
+
         EventListenerMock eventListenerMock = new EventListenerMock(new Class[]{SimpleEvent.class});
         eventManager.registerListener("some.key", eventListenerMock);
         eventManager.publishEvent(new SubEvent(this));
@@ -123,10 +124,9 @@ public class DefaultEventManagerTest
 
     //TASK 2
     @Test
-    public void testListenerWithEmptyEventClassesReceivesAllEvents()
-    {
-        EventListenerMock eventListenerMock = new EventListenerMock(new Class[0]);
+    public void testListenerWithEmptyEventClassesReceivesAllEvents() {
 
+        EventListenerMock eventListenerMock = new EventListenerMock(new Class[0]);
         eventManager.registerListener("all.events", eventListenerMock);
 
         eventManager.publishEvent(new SimpleEvent(this));
@@ -134,6 +134,17 @@ public class DefaultEventManagerTest
         eventListenerMock.resetCalled();
 
         eventManager.publishEvent(new SubEvent(this));
+        assertTrue(eventListenerMock.isCalled());
+    }
+
+    //TASK 3
+    @Test
+    public void testListenerReceivesSubclassEvent() {
+
+        EventListenerMock eventListenerMock = new EventListenerMock(new Class[]{SimpleEvent.class});
+        eventManager.registerListener("some.key", eventListenerMock);
+        eventManager.publishEvent(new SubEvent(this));
+
         assertTrue(eventListenerMock.isCalled());
     }
 }
